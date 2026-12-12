@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Central University Library - Library Management System</title>
+  <!-- Google Fonts & Font Awesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Top Informational Bar -->
+  <div class="top-bar">
+    <div class="container">
+      <div>
+        <i class="fa-regular fa-clock"></i> <strong>Library Hours:</strong> Mon - Fri: 8:00 AM - 9:00 PM | Sat: 9:00 AM - 5:00 PM
+      </div>
+      <div class="top-bar-links">
+        <a href="support.html"><i class="fa-solid fa-headset"></i> Help Desk</a>
+        <a href="student-login.html"><i class="fa-solid fa-user-graduate"></i> Student Portal</a>
+        <a href="admin-login.html"><i class="fa-solid fa-lock"></i> Staff Login</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation Header -->
+  <header class="main-header">
+    <div class="container">
+      <nav class="navbar">
+        <a href="index.html" class="brand-logo">
+          <i class="fa-solid fa-book-bookmark"></i>
+          <span>GB LMS</span> Central
+        </a>
+
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link active">Home</a></li>
+          <li><a href="catalog.html" class="nav-link">Book Catalog</a></li>
+          <li><a href="e-library.html" class="nav-link">E-Library</a></li>
+          <li><a href="departments.html" class="nav-link">Departments</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="about.html" class="nav-link">About Us</a></li>
+          <li><a href="support.html" class="nav-link">Support</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <a href="catalog.html" class="btn btn-sm btn-outline"><i class="fa-solid fa-magnifying-glass"></i> Explore Books</a>
+          <a href="student-login.html" id="nav-login" class="btn btn-sm btn-primary"><i class="fa-solid fa-arrow-right-to-bracket"></i> Login</a>
+          <button class="mobile-toggle" aria-label="Toggle navigation">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <span class="hero-tag"><i class="fa-solid fa-wand-magic-sparkles"></i> Welcome to the Next-Gen Digital Library</span>
+          <h1 class="hero-title">Discover, Learn & Advance Your Academic Journey</h1>
+          <p class="hero-subtitle">
+            Search across thousands of physical books, electronic journals, digital archives, and departmental research papers in real time.
+          </p>
+
+          <!-- Search Form -->
+          <form class="hero-search-form" action="catalog.html" method="GET">
+            <input 
+              type="text" 
+              name="search" 
+              class="hero-search-input" 
+              placeholder="Search by Title, Author, Keyword, or ISBN..." 
+              required
+            >
+            <select name="category" class="hero-search-select">
+              <option value="all">All Departments</option>
+              <option value="Computer Science">Computer Science</option>
+              <option value="Engineering">Engineering</option>
+              <option value="Business">Business</option>
+              <option value="Mathematics">Mathematics</option>
+              <option value="Literature">Literature</option>
+            </select>
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+          </form>
+
+          <!-- Quick Statistics -->
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="stat-number" data-count="45000" data-dec="0" data-suffix="+">45,000+</span>
+              <span class="stat-label">Printed Books</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number" data-count="12500" data-dec="0" data-suffix="+">12,500+</span>
+              <span class="stat-label">E-Books & Papers</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number" data-count="8200" data-dec="0" data-suffix="+">8,200+</span>
+              <span class="stat-label">Active Members</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number" data-count="99.4" data-dec="1" data-suffix="%">99.4%</span>
+              <span class="stat-label">Satisfaction Rate</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Important Notice Ticker -->
+    <div class="container" style="margin-top: 2rem;">
+      <div class="notice-box">
+        <div class="notice-content">
+          <i class="fa-solid fa-bullhorn"></i>
+          <div>
+            <strong>Exam Season Extended Hours:</strong> During mid-term and final exams, the Main Study Hall stays open until 11:30 PM for all registered students.
+          </div>
+        </div>
+        <a href="services.html" class="btn btn-sm btn-outline">Learn More</a>
+      </div>
+    </div>
+
+    <!-- Browse by Category -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">Academic Disciplines</span>
+          <h2 class="section-title">Explore by Department & Subject</h2>
+          <p class="section-desc">Find books, past exam archives, and lecture notes tailored for your academic department.</p>
+        </div>
+
+        <div class="category-grid">
+          <a href="catalog.html?category=Computer+Science" class="category-card">
+            <div class="category-icon"><i class="fa-solid fa-laptop-code"></i></div>
+            <h3 class="category-title">Computer Science</h3>
+            <span class="category-count">1,840 Books</span>
+          </a>
+
+          <a href="catalog.html?category=Engineering" class="category-card">
+            <div class="category-icon"><i class="fa-solid fa-gears"></i></div>
+            <h3 class="category-title">Engineering</h3>
+            <span class="category-count">2,150 Books</span>
+          </a>
+
+          <a href="catalog.html?category=Business" class="category-card">
+            <div class="category-icon"><i class="fa-solid fa-chart-line"></i></div>
+            <h3 class="category-title">Business & Econ</h3>
+            <span class="category-count">1,420 Books</span>
+          </a>
+
+          <a href="catalog.html?category=Mathematics" class="category-card">
+            <div class="category-icon"><i class="fa-solid fa-calculator"></i></div>
+            <h3 class="category-title">Mathematics</h3>
+            <span class="category-count">980 Books</span>
+          </a>
+
+          <a href="catalog.html?category=Literature" class="category-card">
+            <div class="category-icon"><i class="fa-solid fa-feather-pointed"></i></div>
+            <h3 class="category-title">Literature & Arts</h3>
+            <span class="category-count">1,120 Books</span>
+          </a>
+
+          <a href="e-library.html" class="category-card">
+            <div class="category-icon"><i class="fa-solid fa-cloud-arrow-down"></i></div>
+            <h3 class="category-title">E-Resources</h3>
+            <span class="category-count">3,500+ Files</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Books Section -->
+    <section class="section section-bg">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">Curated Collection</span>
+          <h2 class="section-title">Popular & Recommended Titles</h2>
+          <p class="section-desc">Top circulating titles borrowed by professors and students this semester.</p>
+        </div>
+
+        <div class="book-grid">
+          <!-- Book Card 1 -->
+          <div class="book-card">
+            <div class="book-cover book-cover-accent-1">
+              <div class="book-cover-badge"><span class="badge badge-success"><i class="fa-solid fa-circle-check"></i> 6 Available</span></div>
+              <i class="fa-solid fa-book-open"></i>
+            </div>
+            <div class="book-details">
+              <span class="book-category">Computer Science</span>
+              <h3 class="book-title">Introduction to Algorithms</h3>
+              <p class="book-author">by Thomas H. Cormen</p>
+              <div class="book-meta">
+                <div class="book-rating"><i class="fa-solid fa-star"></i> 4.9 <small>(142)</small></div>
+                <span>ISBN: 978-026203...</span>
+              </div>
+              <div class="book-actions">
+                <button class="btn btn-sm btn-primary" onclick="openBorrowModal(1)"><i class="fa-solid fa-book-bookmark"></i> Borrow</button>
+                <button class="btn btn-sm btn-outline" onclick="viewBookDetails(1)">Details</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Book Card 2 -->
+          <div class="book-card">
+            <div class="book-cover book-cover-accent-2">
+              <div class="book-cover-badge"><span class="badge badge-success"><i class="fa-solid fa-circle-check"></i> 4 Available</span></div>
+              <i class="fa-solid fa-book-open"></i>
+            </div>
+            <div class="book-details">
+              <span class="book-category">Computer Science</span>
+              <h3 class="book-title">Clean Code: Agile Software</h3>
+              <p class="book-author">by Robert C. Martin</p>
+              <div class="book-meta">
+                <div class="book-rating"><i class="fa-solid fa-star"></i> 4.8 <small>(215)</small></div>
+                <span>ISBN: 978-013235...</span>
+              </div>
+              <div class="book-actions">
+                <button class="btn btn-sm btn-primary" onclick="openBorrowModal(2)"><i class="fa-solid fa-book-bookmark"></i> Borrow</button>
+                <button class="btn btn-sm btn-outline" onclick="viewBookDetails(2)">Details</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Book Card 3 -->
+          <div class="book-card">
+            <div class="book-cover book-cover-accent-3">
+              <div class="book-cover-badge"><span class="badge badge-danger"><i class="fa-solid fa-circle-xmark"></i> Reserved</span></div>
+              <i class="fa-solid fa-book-open"></i>
+            </div>
+            <div class="book-details">
+              <span class="book-category">Business</span>
+              <h3 class="book-title">Principles of Microeconomics</h3>
+              <p class="book-author">by N. Gregory Mankiw</p>
+              <div class="book-meta">
+                <div class="book-rating"><i class="fa-solid fa-star"></i> 4.6 <small>(89)</small></div>
+                <span>ISBN: 978-130597...</span>
+              </div>
+              <div class="book-actions">
+                <button class="btn btn-sm btn-outline" onclick="openBorrowModal(3)"><i class="fa-regular fa-clock"></i> Reserve</button>
+                <button class="btn btn-sm btn-outline" onclick="viewBookDetails(3)">Details</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Book Card 4 -->
+          <div class="book-card">
+            <div class="book-cover book-cover-accent-4">
+              <div class="book-cover-badge"><span class="badge badge-success"><i class="fa-solid fa-circle-check"></i> 8 Available</span></div>
+              <i class="fa-solid fa-book-open"></i>
+            </div>
+            <div class="book-details">
+              <span class="book-category">Engineering</span>
+              <h3 class="book-title">Engineering Mechanics: Dynamics</h3>
+              <p class="book-author">by J. L. Meriam</p>
+              <div class="book-meta">
+                <div class="book-rating"><i class="fa-solid fa-star"></i> 4.7 <small>(64)</small></div>
+                <span>ISBN: 978-111888...</span>
+              </div>
+              <div class="book-actions">
+                <button class="btn btn-sm btn-primary" onclick="openBorrowModal(4)"><i class="fa-solid fa-book-bookmark"></i> Borrow</button>
+                <button class="btn btn-sm btn-outline" onclick="viewBookDetails(4)">Details</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 3rem;">
+          <a href="catalog.html" class="btn btn-lg btn-outline">
+            <i class="fa-solid fa-list-check"></i> Browse Complete Catalog (45,000+ Items)
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Overview -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">Student & Faculty Privileges</span>
+          <h2 class="section-title">Key Services We Provide</h2>
+          <p class="section-desc">From physical lending to digital research databases and 24/7 collaborative spaces.</p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-icon"><i class="fa-solid fa-book-medical"></i></div>
+            <h3>Book Circulation & Loans</h3>
+            <p>Borrow up to 5 books at a time for 14 days with easy online renewals via your student ID account.</p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon"><i class="fa-solid fa-laptop-file"></i></div>
+            <h3>E-Resources & Research</h3>
+            <p>Access IEEE Xplore, JSTOR, ScienceDirect, and thousands of open access academic journals remotely.</p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon"><i class="fa-solid fa-people-group"></i></div>
+            <h3>Discussion Study Rooms</h3>
+            <p>Reserve soundproof group study rooms equipped with smart monitors, whiteboards, and high-speed Wi-Fi.</p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon"><i class="fa-solid fa-print"></i></div>
+            <h3>Printing & Scanning Station</h3>
+            <p>Self-service cloud printing, document scanning, and binding facilities accessible across all floors.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="main-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo" style="color: #ffffff;">
+            <i class="fa-solid fa-book-bookmark"></i>
+            <span>EduLib</span> Central
+          </a>
+          <p>
+            Dedicated to advancing scholarly pursuit, lifelong learning, and open access to knowledge for students, researchers, and faculty worldwide.
+          </p>
+          <div style="display: flex; gap: 0.75rem;">
+            <a href="#" class="btn btn-sm btn-outline" style="border-radius: 50%; width: 36px; height: 36px; padding: 0;"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="btn btn-sm btn-outline" style="border-radius: 50%; width: 36px; height: 36px; padding: 0;"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#" class="btn btn-sm btn-outline" style="border-radius: 50%; width: 36px; height: 36px; padding: 0;"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="#" class="btn btn-sm btn-outline" style="border-radius: 50%; width: 36px; height: 36px; padding: 0;"><i class="fa-brands fa-github"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="catalog.html">Online Catalog</a></li>
+            <li><a href="e-library.html">Digital Repository</a></li>
+            <li><a href="departments.html">Academic Departments</a></li>
+            <li><a href="services.html">Borrowing Rules & Fines</a></li>
+            <li><a href="about.html">About the Library</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">User Portals</h4>
+          <ul class="footer-links">
+            <li><a href="student-login.html">Student Login</a></li>
+            <li><a href="admin-login.html">Staff & Admin Login</a></li>
+            <li><a href="support.html">Help & FAQ</a></li>
+            <li><a href="support.html#contact">Contact Librarian</a></li>
+            <li><a href="services.html#rooms">Room Booking</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Library Contact</h4>
+          <ul class="footer-contact">
+            <li><i class="fa-solid fa-location-dot" style="margin-top: 4px; color: var(--primary);"></i> <span>Campus Academic Block C, Ground Floor, Gono Bishwabidyalay</span></li>
+            <li><i class="fa-solid fa-phone" style="color: var(--primary);"></i> <span>+1 (800) 234-5678</span></li>
+            <li><i class="fa-solid fa-envelope" style="color: var(--primary);"></i> <span>library@central.edu</span></li>
+            <li><i class="fa-solid fa-clock" style="color: var(--primary);"></i> <span>Sun–Thus 8 AM–9 PM, Fri 9 AM–5 PM</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Central University Library Management System. All rights reserved.</p>
+        <div style="display: flex; gap: 1.5rem;">
+          <a href="support.html">Privacy Policy</a>
+          <a href="support.html">Terms of Service</a>
+          <a href="support.html">Accessibility</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Core JavaScript -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Catalog & Book Search - EduLib</title>
+  <!-- Google Fonts & Font Awesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Top Informational Bar -->
+  <div class="top-bar">
+    <div class="container">
+      <div>
+        <i class="fa-regular fa-clock"></i> <strong>Library Hours:</strong> Mon - Fri: 8:00 AM - 9:00 PM | Sat: 9:00 AM - 5:00 PM
+      </div>
+      <div class="top-bar-links">
+        <a href="support.html"><i class="fa-solid fa-headset"></i> Help Desk</a>
+        <a href="student-login.html"><i class="fa-solid fa-user-graduate"></i> Student Portal</a>
+        <a href="admin-login.html"><i class="fa-solid fa-lock"></i> Staff Login</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation Header -->
+  <header class="main-header">
+    <div class="container">
+      <nav class="navbar">
+        <a href="index.html" class="brand-logo">
+          <i class="fa-solid fa-book-bookmark"></i>
+          <span>GB LMS</span> Central
+        </a>
+
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="catalog.html" class="nav-link active">Book Catalog</a></li>
+          <li><a href="e-library.html" class="nav-link">E-Library</a></li>
+          <li><a href="departments.html" class="nav-link">Departments</a></li>
+          <li><a href="services.html" class="nav-link">Services</a></li>
+          <li><a href="about.html" class="nav-link">About Us</a></li>
+          <li><a href="support.html" class="nav-link">Support</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <a href="student-login.html" id="nav-login" class="btn btn-sm btn-primary"><i class="fa-solid fa-arrow-right-to-bracket"></i> Login</a>
+          <button class="mobile-toggle" aria-label="Toggle navigation">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-header" style="text-align: left; margin-bottom: 2rem; max-width: 100%;">
+        <span class="section-subtitle">Online Public Access Catalog (OPAC)</span>
+        <h1 class="section-title">Explore Library Catalog</h1>
+        <p class="section-desc">Search through real-time availability of books, reference guides, course texts, and monographs.</p>
+      </div>
+
+      <!-- Live Search & Filtering Toolbar -->
+      <div class="filter-bar">
+        <div class="filter-group">
+          <div style="position: relative;">
+            <input 
+              type="text" 
+              id="catalog-search" 
+              class="filter-input" aria-label="Search catalog" 
+              placeholder="Search by title, author, or ISBN..."
+            >
+          </div>
+
+          <select id="category-filter" class="filter-select">
+            <option value="all">All Categories</option>
+            <option value="Computer Science">Computer Science</option>
+            <option value="Engineering">Engineering</option>
+            <option value="Business">Business</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="Literature">Literature</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <span style="font-size: 0.875rem; color: var(--text-muted);">Sort By:</span>
+          <select id="sort-filter" class="filter-select">
+            <option value="title">Title (A - Z)</option>
+            <option value="rating">Highest Rated</option>
+            <option value="availability">Availability First</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Dynamic Book Catalog Grid -->
+      <div id="catalog-book-grid" class="book-grid">
+        <!-- Injected via main.js -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="main-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="brand-logo" style="color: #ffffff;">
+            <i class="fa-solid fa-book-bookmark"></i>
+            <span>EduLib</span> Central
+          </a>
+          <p>
+            Dedicated to advancing scholarly pursuit, lifelong learning, and open access to knowledge for students, researchers, and faculty worldwide.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="catalog.html">Online Catalog</a></li>
+            <li><a href="e-library.html">Digital Repository</a></li>
+            <li><a href="departments.html">Academic Departments</a></li>
+            <li><a href="services.html">Borrowing Rules & Fines</a></li>
+            <li><a href="about.html">About the Library</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">User Portals</h4>
+          <ul class="footer-links">
+            <li><a href="student-login.html">Student Login</a></li>
+            <li><a href="admin-login.html">Staff & Admin Login</a></li>
+            <li><a href="support.html">Help & FAQ</a></li>
+            <li><a href="support.html#contact">Contact Librarian</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Library Contact</h4>
+          <ul class="footer-contact">
+            <li><i class="fa-solid fa-location-dot" style="margin-top: 4px; color: var(--primary);"></i> <span>Campus Academic Block C, Ground Floor, Gono Bishwabidyalay</span></li>
+            <li><i class="fa-solid fa-phone" style="color: var(--primary);"></i> <span>+1 (800) 234-5678</span></li>
+            <li><i class="fa-solid fa-envelope" style="color: var(--primary);"></i> <span>library@central.edu</span></li>
+            <li><i class="fa-solid fa-clock" style="color: var(--primary);"></i> <span>Sun–Thus 8 AM–9 PM, Fri 9 AM–5 PM</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Central University Library Management System. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Core JavaScript -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

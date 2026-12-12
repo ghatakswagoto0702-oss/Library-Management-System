@@ -1,0 +1,102 @@
+from flask import Flask, request, jsonify, session, redirect, render_template
+from pymongo import MongoClient
+from werkzeug.security import check_password_hash
+from datetime import timedelta
+import os
+app = Flask(__name__, static_folder="assets", static_url_path="/assets")
+
+# Session configuration
+app.secret_key = os.environ.get(
+    "FLASK_SECRET_KEY",
+    "change-this-to-a-random-secret-key"
+)
+app.permanent_session_lifetime = timedelta(hours=2)
+
+# MongoDB connection
+client = MongoClient(
+    "mongodb://localhost:27017/",
+    serverSelectionTimeoutMS=5000
+)
+
+db = client["library_management"]
+students = db["students"]
+
+
+@app.route("/")
+def home():
+    return redirect("/student-login")
+
+
+@app.route("/student-login")
+def student_login():
+    return render_template("student-login.html")
+
+
+@app.route("/api/student/login", methods=["POST"])
+def student_login_api():
+
+    data = request.get_json(silent=True) or {}
+
+    student_id = data.get("student_id", "").strip()
+    password = data.get("password", "")
+
+    if not student_id or not password:
+        return jsonify({
+            "success": False,
+            "message": "Please enter Student ID and Password."
+        }), 400
+
+    student = students.find_one({
+        "student_id": student_id
+    })
+
+    if not student or not check_password_hash(
+        student["password_hash"], password
+    ):
+        return jsonify({
+            "success": False,
+            "message": "Invalid Student ID or Password."
+        }), 401
+
+    if student.get("active", True) is not True:
+        return jsonify({
+            "success": False,
+            "message": "Your student account is inactive."
+        }), 403
+
+    session.clear()
+    session.permanent = True
+
+    session["student_id"] = student["student_id"]
+    session["student_name"] = student.get("name", "Student")
+    session["role"] = "student"
+
+    return jsonify({
+        "success": True,
+        "message": "Login successful!",
+        "redirect": "/student-dashboard"
+    })
+
+
+@app.route("/student-dashboard")
+def student_dashboard():
+
+    if session.get("role") != "student":
+        return redirect("/student-login")
+
+    return f"""
+    <h1>Welcome, {session['student_name']}!</h1>
+    <p>Student ID: {session['student_id']}</p>
+    <a href="/student-logout">Logout</a>
+    """
+
+
+@app.route("/student-logout")
+def student_logout():
+
+    session.clear()
+    return redirect("/student-login")
+
+
+if __name__ == "__main__":
+    app.run(debug=True, port=5000)
